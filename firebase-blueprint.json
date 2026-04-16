@@ -1,0 +1,34 @@
+{
+  "entities": {
+    "WrongQuestion": {
+      "title": "Wrong Question Record",
+      "description": "A record of a wrong question, its identified knowledge point, and generated analogy questions.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The UID of the user who owns this record." },
+        "imageUrl": { "type": "string", "description": "The base64 string or URL of the original question image." },
+        "originalText": { "type": "string", "description": "The OCR-extracted text of the original question." },
+        "knowledgePoint": { "type": "string", "description": "The core knowledge point identified by AI." },
+        "generatedQuestions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "question": { "type": "string" },
+              "answer": { "type": "string" },
+              "analysis": { "type": "string", "description": "Analysis focusing on common mistakes." }
+            }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "originalText", "knowledgePoint", "generatedQuestions", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/wrongQuestions/{questionId}": {
+      "schema": "WrongQuestion",
+      "description": "Collection of wrong questions and their analogies."
+    }
+  }
+}
